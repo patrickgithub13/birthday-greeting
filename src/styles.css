@@ -1,0 +1,394 @@
+/* Reset and base styles */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto", "Oxygen",
+    "Ubuntu", "Cantarell", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Main container */
+.birthday-container {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #fce7f3 0%, #e9d5ff 50%, #dbeafe 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  overflow: hidden;
+  position: relative;
+}
+
+/* Card wrapper */
+.card-wrapper {
+  width: 100%;
+  max-width: 450px;
+}
+
+/* Card border with gradients */
+.card-border {
+  padding: 4px;
+  border-radius: 24px;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+  transition: all 0.5s ease;
+}
+
+.gradient-pink-rose {
+  background: linear-gradient(135deg, #ec4899 0%, #f43f5e 100%);
+}
+
+.gradient-red-pink {
+  background: linear-gradient(135deg, #ef4444 0%, #ec4899 100%);
+}
+
+.gradient-purple-pink {
+  background: linear-gradient(135deg, #a855f7 0%, #ec4899 100%);
+}
+
+.gradient-yellow-orange {
+  background: linear-gradient(135deg, #eab308 0%, #f97316 100%);
+}
+
+.gradient-pink-purple {
+  background: linear-gradient(135deg, #ec4899 0%, #a855f7 100%);
+}
+
+/* Card content */
+.card-content {
+  background: white;
+  border-radius: 20px;
+  padding: 40px 32px;
+  min-height: 500px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+/* Icon container */
+.icon-container {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 24px;
+  animation: bounce 2s infinite;
+}
+
+.story-icon {
+  width: 64px;
+  height: 64px;
+}
+
+/* Title */
+.story-title {
+  font-size: 28px;
+  font-weight: bold;
+  text-align: center;
+  margin-bottom: 16px;
+  color: #1f2937;
+  line-height: 1.2;
+}
+
+/* Message */
+.story-message {
+  font-size: 18px;
+  color: #374151;
+  text-align: center;
+  line-height: 1.7;
+  margin-bottom: 32px;
+  flex-grow: 1;
+}
+
+/* Progress dots */
+.progress-dots {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 24px;
+}
+
+.dot {
+  height: 8px;
+  width: 8px;
+  border-radius: 4px;
+  background-color: #d1d5db;
+  transition: all 0.3s ease;
+}
+
+.dot-active {
+  width: 32px;
+  background-color: #ec4899;
+}
+
+/* Button container */
+.button-container {
+  display: flex;
+  gap: 12px;
+}
+
+/* Buttons */
+.btn {
+  flex: 1;
+  padding: 14px 24px;
+  border: none;
+  border-radius: 50px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.btn:active {
+  transform: scale(0.95);
+}
+
+.btn-back {
+  background-color: #e5e7eb;
+  color: #374151;
+}
+
+.btn-back:hover {
+  background-color: #d1d5db;
+  transform: scale(1.05);
+}
+
+.btn-next,
+.btn-celebrate {
+  color: white;
+  transform: scale(1);
+}
+
+.btn-next:hover,
+.btn-celebrate:hover {
+  transform: scale(1.05);
+}
+
+.btn-icon {
+  width: 20px;
+  height: 20px;
+}
+
+/* Footer message */
+.footer-message {
+  text-align: center;
+  margin-top: 24px;
+  color: #6b7280;
+  font-size: 14px;
+}
+
+/* Floating hearts animation */
+.floating-heart {
+  position: absolute;
+  font-size: 24px;
+  pointer-events: none;
+  animation: float-up 3s ease-in-out forwards;
+  bottom: -50px;
+}
+
+@keyframes float-up {
+  0% {
+    transform: translateY(100vh) scale(0);
+    opacity: 0;
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-100vh) scale(1.5);
+    opacity: 0;
+  }
+}
+
+@keyframes bounce {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-20px);
+  }
+}
+
+/* Mobile responsiveness */
+@media (max-width: 480px) {
+  .birthday-container {
+    padding: 16px;
+  }
+
+  .card-content {
+    padding: 32px 24px;
+    min-height: 480px;
+  }
+
+  .story-title {
+    font-size: 24px;
+  }
+
+  .story-message {
+    font-size: 16px;
+  }
+
+  .story-icon {
+    width: 56px;
+    height: 56px;
+  }
+
+  .btn {
+    padding: 12px 20px;
+    font-size: 15px;
+  }
+}
+
+@media (max-width: 360px) {
+  .card-content {
+    padding: 24px 20px;
+    min-height: 460px;
+  }
+
+  .story-title {
+    font-size: 22px;
+  }
+
+  .story-message {
+    font-size: 15px;
+    line-height: 1.6;
+  }
+
+  .btn {
+    padding: 10px 16px;
+    font-size: 14px;
+  }
+}
+
+/* Landscape mobile */
+@media (max-height: 600px) and (orientation: landscape) {
+  .birthday-container {
+    padding: 12px;
+  }
+
+  .card-content {
+    min-height: auto;
+    padding: 24px 28px;
+  }
+
+  .icon-container {
+    margin-bottom: 16px;
+  }
+
+  .story-title {
+    margin-bottom: 12px;
+  }
+
+  .story-message {
+    margin-bottom: 20px;
+  }
+
+  .progress-dots {
+    margin-bottom: 16px;
+  }
+}
+
+/* Touch device optimizations */
+@media (hover: none) and (pointer: coarse) {
+  .btn {
+    min-height: 48px;
+  }
+}
+
+/* Smooth scrolling for small devices */
+@media (max-height: 700px) {
+  .birthday-container {
+    align-items: flex-start;
+    padding-top: 40px;
+    padding-bottom: 40px;
+  }
+}
+
+/* Video overlay and modal */
+.video-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.9);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  padding: 20px;
+  animation: fadeIn 0.3s ease;
+}
+
+.video-container {
+  position: relative;
+  width: 100%;
+  max-width: 800px;
+  background: black;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+}
+
+.birthday-video {
+  width: 100%;
+  height: auto;
+  display: block;
+  max-height: 80vh;
+}
+
+.close-video {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background-color: rgba(0, 0, 0, 0.7);
+  color: white;
+  border: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  font-size: 24px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1001;
+  transition: background-color 0.3s ease;
+}
+
+.close-video:hover {
+  background-color: rgba(255, 255, 255, 0.2);
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Video responsive styles */
+@media (max-width: 768px) {
+  .video-overlay {
+    padding: 10px;
+  }
+
+  .birthday-video {
+    max-height: 70vh;
+  }
+
+  .close-video {
+    width: 36px;
+    height: 36px;
+    font-size: 20px;
+  }
+}
